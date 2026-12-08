@@ -32,4 +32,5 @@ test-results/
 playwright-report/
 docs/
 .impeccable/
-tests/
+tests/*
+!tests/revamp-hero.spec.ts

@@ -10,11 +10,11 @@ import { PaintedCat } from "@/components/common/PaintedCat";
 import "@/styles/garden.css";
 import "@/styles/painting-pages.css";
 const LINKS = [
-  { href: "/", label: "The pond" },
+  { href: "/garden", label: "The pond" },
   { href: "/about", label: "The person" },
   { href: "/projects", label: "Projects" },
   { href: "/writing", label: "Writing" },
-  { href: "/#contact", label: "A conversation" },
+  { href: "/garden#contact", label: "A conversation" },
 ];
 const PaintingShellContext = createContext(false);
 export function PaintingPageShell({ children }: { children: React.ReactNode }) {
@@ -67,7 +67,7 @@ function PaintingPageSurface({ children }: { children: React.ReactNode }) {
               ? "The person behind the painting"
               : "Creations along the way"}
         </p>
-        <a href={`/#${chapter}`} className="journey-connect">
+        <a href={`/garden#${chapter}`} className="journey-connect">
           <ArrowLeft size={16} aria-hidden="true" /> Back to the painting
         </a>
       </header>
@@ -122,13 +122,13 @@ function PaintingPageSurface({ children }: { children: React.ReactNode }) {
         <span className="journey-footer-note">
           Still a part of the painting.
         </span>
-        <a href={`/#${chapter}`} className="journey-connect">
+        <a href={`/garden#${chapter}`} className="journey-connect">
           Continue wandering <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </footer>
       <a
         className="painting-page-cat"
-        href={writing ? "/#contact" : about ? "/projects" : "/writing"}
+        href={writing ? "/garden#contact" : about ? "/projects" : "/writing"}
         aria-label={`Follow the cat to ${writing ? "a conversation" : about ? "projects" : "writing"}`}
       >
         <PaintedCat />

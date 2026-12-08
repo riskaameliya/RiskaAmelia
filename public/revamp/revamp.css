@@ -1,0 +1,189 @@
+.revamp {
+  --hero-ivory: #fff8e9;
+  --hero-ink: #202b20;
+  background: var(--hero-ink);
+  color: var(--hero-ivory);
+}
+
+.revamp-journey {
+  min-height: 170svh;
+}
+
+.revamp-stage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  isolation: isolate;
+  overflow: clip;
+  container-type: size;
+  height: 100svh;
+}
+
+.revamp-art {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: max(100cqw, 178.38cqh);
+  aspect-ratio: 1675 / 939;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -2;
+}
+
+.revamp-poster {
+  object-fit: cover;
+}
+.revamp-motion,
+.revamp-canvas {
+  position: absolute;
+  inset: 0;
+}
+.revamp-canvas {
+  opacity: 0;
+}
+.revamp-canvas[data-ready="true"] {
+  opacity: 1;
+  transition: opacity 280ms ease-out;
+}
+
+.revamp-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgb(23 31 25 / 80%) 9%, transparent 28%),
+    linear-gradient(
+      90deg,
+      rgb(21 31 24 / 92%),
+      rgb(22 33 25 / 72%) 29%,
+      transparent 65%
+    );
+}
+
+.revamp-interface {
+  height: 100%;
+  padding: clamp(1.25rem, 5vw, 5rem);
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.revamp-nav,
+.revamp-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.6rem;
+}
+.revamp-nav {
+  justify-content: flex-end;
+  font-size: 0.875rem;
+}
+.revamp a {
+  color: inherit;
+  text-underline-offset: 0.3em;
+}
+.revamp a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+.revamp-nav a {
+  text-decoration: none;
+}
+.revamp-nav a:hover {
+  text-decoration: underline;
+}
+.revamp-copy {
+  align-self: center;
+  max-width: 33rem;
+}
+.revamp-copy h1,
+.revamp-explore h2 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  line-height: 0.93;
+  font-size: clamp(4rem, 8vw, 8rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  margin: 0 0 1.1rem;
+}
+
+.revamp-role {
+  font-weight: 700;
+}
+.revamp-copy p + p {
+  margin-top: 0.55rem;
+}
+.revamp-actions {
+  margin-top: 1.65rem;
+}
+.revamp-actions a {
+  min-height: 44px;
+  display: inline-flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.revamp-actions .revamp-primary {
+  background: var(--hero-ivory);
+  color: var(--hero-ink);
+  padding: 0.65rem 1rem;
+  text-decoration: none;
+}
+.revamp-primary:hover {
+  background: #e5edcf;
+}
+.revamp-primary:focus-visible {
+  outline-color: var(--hero-ivory);
+}
+
+.revamp-explore {
+  padding: clamp(2rem, 5vw, 5rem);
+}
+.revamp-explore h2 {
+  font-size: clamp(2.75rem, 5vw, 5rem);
+}
+
+@media (max-width: 899px) {
+  .revamp-stage {
+    min-height: max(100svh, 34rem);
+  }
+  .revamp-journey {
+    min-height: auto;
+  }
+  .revamp-art {
+    inset: 0 auto auto 50%;
+    width: max(100cqw, 140cqh);
+    transform: translateX(-53%);
+  }
+  .revamp-stage::before {
+    background: linear-gradient(
+      180deg,
+      rgb(23 31 25 / 85%),
+      transparent 20%,
+      transparent 38%,
+      rgb(23 31 25 / 93%) 69%,
+      var(--hero-ink)
+    );
+  }
+  .revamp-nav {
+    justify-content: flex-start;
+    gap: 0.65rem 1.15rem;
+  }
+  .revamp-copy {
+    align-self: end;
+    padding-bottom: 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revamp-journey {
+    min-height: auto;
+  }
+  .revamp-canvas {
+    transition: none;
+  }
+}
+
+@media (pointer: coarse), (max-height: 539px) {
+  .revamp-journey {
+    min-height: auto;
+  }
+}

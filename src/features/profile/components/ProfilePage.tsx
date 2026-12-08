@@ -8,13 +8,13 @@ import { SITE } from "@/config/site";
 export function ProfilePage() {
   return (
     <article className="page-shell profile-page">
-      <Link href="/#about" className="text-link mb-8">
+      <Link href="/garden#about" className="text-link mb-8">
         <ArrowLeft size={16} aria-hidden="true" /> Back to the person
       </Link>
       <div className="flex items-center gap-6">
         <Image
-          src="/images/riska-portrait.webp"
-          alt="Riska Amelia"
+          src="/images/riska-painted-portrait.webp"
+          alt="Painted portrait of Riska Amelia with her cat"
           width={160}
           height={200}
           className="h-30 w-24 shrink-0 border border-border object-cover md:h-50 md:w-40"
